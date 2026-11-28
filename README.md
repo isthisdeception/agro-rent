@@ -1,34 +1,33 @@
-# React + TypeScript + Vite
+# অ্যাগ্রোরেন্ট (AgroRent)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+বাংলাদেশের কৃষকদের জন্য আধুনিক কৃষি যন্ত্রপাতি শেয়ারিং ও ঘণ্টাভিত্তিক ভাড়া প্ল্যাটফর্ম।
 
-Currently, two official plugins are available:
+**লাইভ ডেমো:** https://agro-rent.pages.dev/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ডেমো লগইন তথ্য
+- **মোবাইল নম্বর:** `01711000000`
+- **পাসওয়ার্ড:** `123456`
+- লগইন স্ক্রিনে **"ডেমো তথ্য পূরণ করুন"** বাটনে ক্লিক করে এক ক্লিকেই ডেমো তথ্য পূরণ করা যাবে।
 
-## React Compiler
+## প্রধান ফিচারসমূহ
+- **১০০% বাংলা ইন্টারফেস:** সহজ ও পরিচ্ছন্ন বাংলা ইউআই (`Hind Siliguri` ফন্ট)।
+- **অনুসন্ধান ও ফিল্টারিং:** যন্ত্রের নাম, জেলা বা মালিকের নাম দিয়ে সার্চ, ক্যাটাগরি ফিল্টার (`সব`, `জমি চাষ`, `ফসল কাটা`, `সেচ`, `স্প্রে`) এবং খালি যন্ত্র ফিল্টার।
+- **লাইভ ভাড়া হিসাব ও বুকিং:** ১–১২ ঘণ্টা পর্যন্ত সময় নির্বাচন, অপারেটর সহ/ছাড়া খরচ হিসাব এবং তাৎক্ষণিক বুকিং।
+- **আমার বুকিং ও নতুন যন্ত্র যোগ:** স্লাইড-ওভার ড্রয়ারে বুকিং তালিকা দেখা/বাতিল করা এবং মার্কেটপ্লেসে নতুন যন্ত্র যুক্ত করা।
+- **লোকাল স্টোরেজ সাপোর্ট:** ব্রাউজারে `localStorage`-এর মাধ্যমে ব্যবহারকারী, যন্ত্র ও বুকিংয়ের তথ্য সংরক্ষিত থাকে।
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## প্রযুক্তি (Tech Stack)
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- Lucide React Icons
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## লোকাল সেটআপ ও বিল্ড
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-
-# agro-rent
+প্রোডাকশন বিল্ড (Cloudflare Pages Output Directory: `dist`):
+```bash
+npm run build
+```
