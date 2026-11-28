@@ -1,11 +1,19 @@
 {
-  "name": "gdg",
+  "name": "agro-rent",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "AgroRent (অ্যাগ্রোরেন্ট) — 100% Bengali-UI Bangladesh farm equipment sharing hub built with React, Vite, TypeScript, and Tailwind CSS.",
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isthisdeception/agro-rent.git"
+  },
+  "homepage": "https://agro-rent.pages.dev/",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "preview": "vite preview"
   },

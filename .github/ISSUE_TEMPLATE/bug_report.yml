@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a bug or UI issue in AgroRent (অ্যাগ্রোরেন্ট)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open AgroRent
+        2. Click on...
+        3. Observe error...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Screen Size
+      placeholder: e.g., Chrome 130 on Android (375px) or Windows Desktop (1440px)

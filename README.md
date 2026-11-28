@@ -1,8 +1,13 @@
 # অ্যাগ্রোরেন্ট (AgroRent)
 
+[![CI](https://github.com/isthisdeception/agro-rent/actions/workflows/ci.yml/badge.svg)](https://github.com/isthisdeception/agro-rent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-154131.svg)](./LICENSE)
+
 বাংলাদেশের কৃষকদের জন্য আধুনিক কৃষি যন্ত্রপাতি শেয়ারিং ও ঘণ্টাভিত্তিক ভাড়া প্ল্যাটফর্ম।
 
 **লাইভ ডেমো:** https://agro-rent.pages.dev/
+
+---
 
 ## ডেমো লগইন তথ্য
 - **মোবাইল নম্বর:** `01711000000`
@@ -17,17 +22,46 @@
 - **লোকাল স্টোরেজ সাপোর্ট:** ব্রাউজারে `localStorage`-এর মাধ্যমে ব্যবহারকারী, যন্ত্র ও বুকিংয়ের তথ্য সংরক্ষিত থাকে।
 
 ## প্রযুক্তি (Tech Stack)
-- React 19 + TypeScript + Vite
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- Lucide React Icons
+- **Frontend:** React 19, TypeScript, Vite 8
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), Hind Siliguri Google Font
+- **Icons:** Lucide React
+- **Linting & CI:** Oxlint, TypeScript `tsc`, GitHub Actions
 
-## লোকাল সেটআপ ও বিল্ড
+## প্রজেক্ট কাঠামো
+```text
+├── .github/                # CI workflow, Dependabot, PR & issue templates
+├── public/
+│   ├── _redirects          # Cloudflare Pages SPA fallback routing
+│   └── favicon.svg
+├── src/
+│   ├── components/         # Modular Bengali UI components
+│   ├── data/               # Initial Bangladesh equipment catalog & demo user
+│   ├── types/              # Shared TypeScript interfaces
+│   ├── utils/              # localStorage persistence helpers
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── index.html
+└── vite.config.ts
+```
+
+## লোকাল সেটআপ ও কোয়ালিটি চেক
 ```bash
 npm install
 npm run dev
 ```
 
-প্রোডাকশন বিল্ড (Cloudflare Pages Output Directory: `dist`):
+কোয়ালিটি ও প্রোডাকশন বিল্ড যাচাই:
 ```bash
+npm run lint
+npm run typecheck
 npm run build
 ```
+
+## Cloudflare Pages ডিপ্লয়মেন্ট সেটিংস
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Environment variable (প্রয়োজনে):** `NODE_VERSION=22`
+
+## লাইসেন্স
+এই প্রজেক্টটি [MIT License](./LICENSE)-এর অধীনে উন্মুক্ত।
